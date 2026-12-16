@@ -22,7 +22,6 @@ function Canvas({rooms,sel,setSel,zoom,setZoom,pan,setPan}){
  <defs><pattern id="g1" width=${S} height=${S} patternUnits="userSpaceOnUse"><path d=${`M${S} 0H0V${S}`} fill="none" stroke="#e9eef4" strokeWidth=".6"/></pattern>
  <pattern id="g5" width=${S*5} height=${S*5} patternUnits="userSpaceOnUse"><rect width=${S*5} height=${S*5} fill="url(#g1)"/><path d=${`M${S*5} 0H0V${S*5}`} fill="none" stroke="#d5dde8" strokeWidth=".8"/></pattern></defs>
  <g transform=${`translate(${pan.x} ${pan.y}) scale(${zoom})`} fontFamily="Inter, Segoe UI, sans-serif">
-  <rect x="-3000" y="-3000" width="6000" height="6000" fill="url(#g5)"/>
   <rect x=${OX} y=${OY} width=${PW*S} height=${PL*S} fill="#fff"/>
   ${rooms.map(r=>h`<g key=${r.id} style=${{cursor:'pointer'}} onMouseDown=${e=>e.stopPropagation()} onClick=${e=>{e.stopPropagation();setSel(r.id)}}>
    <rect x=${OX+r.x*S} y=${OY+r.y*S} width=${r.w*S} height=${r.h*S} fill=${sel===r.id?'#dbe8fd':FILL[r.type]||'#f4f7fb'} stroke=${NAVY} strokeWidth="3.5"/>
