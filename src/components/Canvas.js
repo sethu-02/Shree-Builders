@@ -11,8 +11,7 @@ function Opening({o}){const X=OX+o.x*S,Y=OY+o.y*S,L=o.l*S,H=o.d==='h';
  const e=H?[X,Y+o.sw*L]:[X+o.sw*L,Y],a=H?[X+L,Y]:[X,Y+L],sw=H?(o.sw>0?1:0):(o.sw>0?0:1);
  return h`<g>${g}<line x1=${X} y1=${Y} x2=${e[0]} y2=${e[1]} stroke=${NAVY} strokeWidth="1.8"/><path d=${`M${a[0]} ${a[1]}A${L} ${L} 0 0 ${sw} ${e[0]} ${e[1]}`} fill="none" stroke="#6b7a95" strokeWidth=".9"/></g>`}
 const DimH=({x1,x2,y,label})=>h`<g stroke="#2f6fd6" strokeWidth="1" fill="#2f6fd6"><line x1=${x1} y1=${y} x2=${x2} y2=${y}/><line x1=${x1} y1=${y-5} x2=${x1} y2=${y+5}/><line x1=${x2} y1=${y-5} x2=${x2} y2=${y+5}/><text x=${(x1+x2)/2} y=${y-5} textAnchor="middle" stroke="none" fontSize="10.5" fontWeight="600">${label}</text></g>`;
-const DimV=({y1,y2,x,label,right})=>h`<g stroke="#2f6fd6" strokeWidth="1" fill="#2f6fd6"><line x1=${x} y1=${y1} x2=${x} y2=${y2}/><line x1=${x-5} y1=${y1} x2=${x+5} y2=${y1}/><line x1=${x-5} y1=${y2} x2=${x+5} y2=${y2}/><text transform=${`translate(${x+(right?15:-6)} ${(y1+y2)/2}) rotate(-90)`} textAnchor="middle" stroke="none" fontSize="10.5" fontWeight="600">${label}</text></g>`;
-
+const DimV=({y1,y2,x,label,right})=>h`<g stroke="var(--ink)" strokeWidth="1" fill="var(--ink)"><line x1=${x} y1=${y1} x2=${x} y2=${y2}/><line x1=${x-5} y1=${y1} x2=${x+5} y2=${y1}/><line x1=${x-5} y1=${y2} x2=${x+5} y2=${y2}/><text transform=${`translate(${x+(right?15:-6)} ${(y1+y2)/2}) rotate(-90)`} textAnchor="middle" stroke="none" fontSize="10.5" fontWeight="600">${label}</text></g>`;
 function Canvas({rooms,sel,setSel,zoom,setZoom,pan,setPan}){
  const drag=useRef(null);
  const down=e=>{drag.current={x:e.clientX,y:e.clientY,p:pan,m:false}};
