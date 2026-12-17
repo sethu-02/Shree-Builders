@@ -8,7 +8,7 @@ import {Generator,Projects,History,Info} from './components/Views.js';
 /* ---- App ---- */
 const NAV=[['dash','Dashboard','dash'],['new','New Project','plus'],['proj','My Projects','folder'],['gen','Floor Plan Generator','spark'],['sk','Sketch to Floor Plan','img'],['hist','Design History','hist'],['set','Settings','set'],['help','Help & Documentation','help']];
 function App(){
- const [view,setView]=useState('dash'),[tab,setTab]=useState('props'),[rooms,setRooms]=useState(ROOMS),[past,setPast]=useState([]),[fut,setFut]=useState([]);
+ const [view,setView]=useState('gen'),[tab,setTab]=useState('props'),[rooms,setRooms]=useState(ROOMS),[past,setPast]=useState([]),[fut,setFut]=useState([]);
  const [theme,setTheme]=useState(
   ()=>localStorage.getItem('floorplan-theme') || 'light'
  );
