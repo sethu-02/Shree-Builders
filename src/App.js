@@ -6,17 +6,16 @@ import {Canvas} from './components/Canvas.js';
 import {Props,Modify,Validate,Export} from './components/Panels.js';
 import {Generator,Projects,History,Info} from './components/Views.js';
 /* ---- App ---- */
-const NAV=[['dash','Dashboard','dash'],['new','New Project','plus'],['proj','My Projects','folder'],['gen','Floor Plan Generator','spark'],['sk','Sketch to Floor Plan','img'],['hist','Design History','hist'],['set','Settings','set'],['help','Help & Documentation','help']];
+const NAV=[['dash','Dashboard','dash'],['new','New Project','plus'],['proj','My Projects','folder'],['sk','Sketch to Floor Plan','img'],['hist','Design History','hist'],['set','Settings','set'],['help','Help & Documentation','help']];
 function App(){
- const [view,setView]=useState('gen'),[tab,setTab]=useState('props'),[rooms,setRooms]=useState(ROOMS),[past,setPast]=useState([]),[fut,setFut]=useState([]);
- const [theme,setTheme]=useState(
+  const [view,setView]=useState('gen'),[tab,setTab]=useState('props'),[rooms,setRooms]=useState([]),[past,setPast]=useState([]),[fut,setFut]=useState([]); const [theme,setTheme]=useState(
   ()=>localStorage.getItem('floorplan-theme') || 'light'
  );
  useEffect(()=>{
   document.documentElement.setAttribute('data-theme',theme);
   localStorage.setItem('floorplan-theme',theme);
  },[theme]);
- const [sel,setSel]=useState('kitchen'),[zoom,setZoom]=useState(1),[pan,setPan]=useState({x:0,y:0}),[saved,setSaved]=useState(true),[toast,setToast]=useState('');
+ const [sel,setSel]=useState(null),[zoom,setZoom]=useState(1),[pan,setPan]=useState({x:0,y:0}),[saved,setSaved]=useState(true),[toast,setToast]=useState('');
  const [log,setLog]=useState([{t:'Widened Living Room to 30 ft',when:'Today, 10:42'},{t:'Moved Bedroom 2 window to north wall',when:'Yesterday, 17:05'}]);
  const say=m=>{setToast(m);setTimeout(()=>setToast(''),3200)};
  const commit=n=>{setPast([...past,rooms]);setFut([]);setRooms(n);setSaved(false)};

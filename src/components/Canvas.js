@@ -18,6 +18,7 @@ function Canvas({rooms,sel,setSel,zoom,setZoom,pan,setPan}){
  const move=e=>{const d=drag.current;if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.abs(dx)+Math.abs(dy)>3)d.m=true;if(d.m)setPan({x:d.p.x+dx,y:d.p.y+dy})};
  const up=()=>{const d=drag.current;drag.current=null;if(d&&!d.m)setSel(null)};
  const sr=rooms.find(r=>r.id===sel);
+ if (!rooms.length) return h`<svg></svg>`;
  return h`<svg onMouseDown=${down} onMouseMove=${move} onMouseUp=${up} onMouseLeave=${()=>drag.current=null}>
  <defs><pattern id="g1" width=${S} height=${S} patternUnits="userSpaceOnUse"><path d=${`M${S} 0H0V${S}`} fill="none" stroke="#e9eef4" strokeWidth=".6"/></pattern>
  <pattern id="g5" width=${S*5} height=${S*5} patternUnits="userSpaceOnUse"><rect width=${S*5} height=${S*5} fill="url(#g1)"/><path d=${`M${S*5} 0H0V${S*5}`} fill="none" stroke="#d5dde8" strokeWidth=".8"/></pattern></defs>
