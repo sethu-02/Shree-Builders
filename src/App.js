@@ -16,7 +16,7 @@ function App(){
   localStorage.setItem('floorplan-theme',theme);
  },[theme]);
  const [sel,setSel]=useState(null),[zoom,setZoom]=useState(1),[pan,setPan]=useState({x:0,y:0}),[saved,setSaved]=useState(true),[toast,setToast]=useState('');
- const [log,setLog]=useState([{t:'Widened Living Room to 30 ft',when:'Today, 10:42'},{t:'Moved Bedroom 2 window to north wall',when:'Yesterday, 17:05'}]);
+ const [log,setLog]=useState([]);
  const say=m=>{setToast(m);setTimeout(()=>setToast(''),3200)};
  const commit=n=>{setPast([...past,rooms]);setFut([]);setRooms(n);setSaved(false)};
  const upd=(id,pt)=>commit(rooms.map(r=>r.id===id?{...r,...pt}:r));
@@ -56,7 +56,7 @@ ${view==='dash'?h`<div className="ws">
    ${toast&&h`<div className="toast">${toast}</div>`}</div>
   <aside className="rp"><div className="tabs">${[['props','Properties'],['mod','AI Modify'],['val','Validation'],['exp','Export']].map(([k,l])=>h`<button key=${k} className=${'tab'+(tab===k?' on':'')} onClick=${()=>setTab(k)}>${l}</button>`)}</div>
    ${tab==='props'&&h`<${Props} r=${rooms.find(r=>r.id===sel)} upd=${upd} del=${del}/>`}${tab==='mod'&&h`<${Modify} log=${log} addLog=${addLog}/>`}${tab==='val'&&h`<${Validate} rooms=${rooms}/>`}${tab==='exp'&&h`<${Export} say=${say}/>`}</aside></div>`
- :view==='gen'||view==='sk'?h`<${Generator} sketch=${view==='sk'} say=${say}/>`:view==='proj'?h`<${Projects} open=${()=>setView('dash')}/>`:view==='hist'?h`<${History} log=${log}/>`
+ :view==='gen'||view==='sk'?h`<${Generator} sketch=${view==='sk'} say=${say}/>`:view==='proj'?h`<${Projects} open=${()=>setView('gen')}/>`:view==='hist'?h`<${History} log=${log}/>`
  :view==='set'?h`<${Info} title="Settings" body="Units, grid size and defaults will live here. Not implemented in this prototype."/>`:h`<${Info} title="Help & Documentation" body="Select a room to edit it, drag the canvas to pan, use undo/redo for room edits. AI generation and exports are not yet connected."/>`}
  ${view!=='dash'&&toast&&h`<div className="toast" style=${{position:'fixed'}}>${toast}</div>`}</div></div>`}
 

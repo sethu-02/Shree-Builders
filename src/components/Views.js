@@ -19,7 +19,18 @@ function Generator({sketch,say}){
 
 const PROJ=[['Residence 30×40 – v3','12 Dec 2026','30 × 40 ft',1,0],['Sharma Duplex','08 Dec 2026','40 × 50 ft',2,1],['Lakeview 3BHK','29 Nov 2026','35 × 45 ft',1,2],['Compact Studio Home','14 Nov 2026','20 × 30 ft',1,3]];
 const Thumb=({k})=>h`<svg viewBox="0 0 120 100" width="100%" height="100%"><g fill="#f4f7fb" stroke=${NAVY} strokeWidth="2">${[[[20,10,50,40],[70,10,30,40],[20,50,30,40],[50,50,50,40]],[[15,10,45,35],[60,10,45,35],[15,45,30,45],[45,45,60,45]],[[20,10,30,80],[50,10,50,30],[50,40,50,50]],[[25,15,70,30],[25,45,35,40],[60,45,35,40]]][k].map((r,i)=>h`<rect key=${i} x=${r[0]} y=${r[1]} width=${r[2]} height=${r[3]}/>`)}</g></svg>`;
-function Projects({open}){return h`<div className="page"><h2>My Projects</h2><div className="sub">Sample saved projects (stored locally once SQLite is connected).</div><div className="grid3">${PROJ.map(p=>h`<div className="pc" key=${p[0]}><div className="th"><${Thumb} k=${p[4]}/></div><div><b>${p[0]}</b><div style=${{color:'var(--mut)',margin:'3px 0 10px'}}>Plot ${p[2]} · ${p[3]} floor${p[3]>1?'s':''}<br/>Modified ${p[1]}</div><button className="btn" onClick=${open}>Open project</button></div></div>`)}</div></div>`}
+function Projects({open}){
+  return h`
+  <div className="page">
+    <h2>My Projects</h2>
+    <div className="sub">Your saved floor plan projects will appear here.</div>
+    <div className="card" style=${{textAlign:'center',padding:40}}>
+      <h3>No projects yet</h3>
+      <p style=${{color:'var(--mut)'}}>Create a new project to get started.</p>
+      <button className="btn pri" onClick=${open}>Create New Project</button>
+    </div>
+  </div>`;
+ }
 function History({log}){return h`<div className="page"><h2>Design History</h2><div className="sub">Versions and modification instructions for the current project.</div><div className="card" style=${{maxWidth:640}}>${log.map((m,i)=>h`<div className="item" key=${i}><span className="ok"><${I} n="hist" s=${15}/></span><div>${m.t}<div style=${{color:'var(--mut)',fontSize:11}}>${m.when}</div></div></div>`)}</div></div>`}
 const Info=({title,body})=>h`<div className="page"><h2>${title}</h2><div className="sub">${body}</div></div>`;
 
