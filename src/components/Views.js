@@ -4,15 +4,17 @@ import {I} from './Icon.js';
 import {mk,ROOMS,OPEN,FILL,PW,PL,S,OX,OY,NAVY,area,ft} from '../data/sample.js';
 /* ---- Other views ---- */
 function Generator({sketch,say}){
- const [p,setP]=useState("Generate a 2BHK residential house on a 30 × 40 feet plot. Include two bedrooms, two bathrooms, a spacious living room, kitchen, dining area and proper ventilation. The master bedroom should have an attached bathroom.");
+ const [p,setP]=useState('');
  const [file,setFile]=useState('');const F=(l,e)=>h`<label className="fld">${l}${e}</label>`;
  return h`<div className="page"><h2>${sketch?'Sketch to Floor Plan':'Floor Plan Generator'}</h2><div className="sub">${sketch?'Upload an existing sketch or drawing and describe how to interpret it.':'Describe the building or enter plot parameters.'}</div>
- <div className="gen"><div className="card"><label className="fld">Design brief<textarea rows="9" value=${p} onChange=${e=>setP(e.target.value)} placeholder="Describe the building you want to design..."/></label>
+ <div className="gen"><div className="card"><label className="fld">Design brief<textarea rows="9" value=${p} onChange=${e=>setP(e.target.value)} placeholder="Describe your building requirements..."/></label>
   <label className="drop" style=${{marginTop:12}}><input type="file" accept="image/*,.pdf,.dxf" hidden onChange=${e=>setFile(e.target.files[0]?.name||'')}/><${I} n="ul" s=${20}/><div>${file||'Upload sketch or architectural drawing (PNG, JPG, PDF, DXF)'}</div></label>
   <div className="row"><button className="btn pri" style=${{flex:'none',padding:'9px 18px'}} onClick=${()=>say('Generation is not connected yet. This prototype has no AI backend.')}><${I} n="spark"/>Generate Floor Plan</button></div></div>
- <div className="card"><div className="f">${F('Plot width',h`<input type="number" defaultValue="30"/>`)}${F('Plot length',h`<input type="number" defaultValue="40"/>`)}
-  ${F('Unit',h`<select><option>Feet</option><option>Metres</option></select>`)}${F('Floors',h`<input type="number" defaultValue="1" min="1"/>`)}
-  ${F('Bedrooms',h`<input type="number" defaultValue="2" min="1"/>`)}${F('Bathrooms',h`<input type="number" defaultValue="2" min="1"/>`)}
+ <div className="card"><div className="f">${F('Plot width',h`<input type="number" placeholder="Enter width" min="1"/>`)}
+ ${F('Plot length',h`<input type="number" placeholder="Enter length" min="1"/>`)}
+  ${F('Unit',h`<select><option>Feet</option><option>Metres</option></select>`)}${F('Floors',h`<input type="number" placeholder="Enter floors" min="1"/>`)}
+  ${F('Bedrooms',h`<input type="number" placeholder="Enter bedrooms" min="1"/>`)}
+  ${F('Bathrooms',h`<input type="number" placeholder="Enter bathrooms" min="1"/>`)}
   ${F('Entrance direction',h`<select defaultValue="South">${['North','South','East','West'].map(d=>h`<option key=${d}>${d}</option>`)}</select>`)}</div></div></div></div>`}
 
 const PROJ=[['Residence 30×40 – v3','12 Dec 2026','30 × 40 ft',1,0],['Sharma Duplex','08 Dec 2026','40 × 50 ft',2,1],['Lakeview 3BHK','29 Nov 2026','35 × 45 ft',1,2],['Compact Studio Home','14 Nov 2026','20 × 30 ft',1,3]];
