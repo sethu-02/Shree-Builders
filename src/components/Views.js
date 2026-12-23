@@ -4,7 +4,7 @@ import {I} from './Icon.js';
 import {mk,ROOMS,OPEN,FILL,PW,PL,S,OX,OY,NAVY,area,ft} from '../data/sample.js';
 /* ---- Other views ---- */
 
-function Generator({sketch,say}){
+function Generator({sketch,say,onGenerated}){
   const [p,setP]=useState('');
   const [file,setFile]=useState('');
  
@@ -30,10 +30,14 @@ function Generator({sketch,say}){
 
         const result = await response.json();
 
-        say(result.message);
+console.log("Backend response:", result);
 
-        console.log("Backend response:", result);
-
+if (result.floor_plan) {
+    onGenerated(result.floor_plan);
+    say("Floor plan generated successfully!");
+} else {
+    say(result.error || "Could not generate floor plan.");
+}
     } catch (error) {
         console.error("Error:", error);
         say("Could not connect to backend.");

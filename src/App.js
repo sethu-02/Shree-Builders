@@ -56,7 +56,32 @@ ${view==='dash'?h`<div className="ws">
    ${toast&&h`<div className="toast">${toast}</div>`}</div>
   <aside className="rp"><div className="tabs">${[['props','Properties'],['mod','AI Modify'],['val','Validation'],['exp','Export']].map(([k,l])=>h`<button key=${k} className=${'tab'+(tab===k?' on':'')} onClick=${()=>setTab(k)}>${l}</button>`)}</div>
    ${tab==='props'&&h`<${Props} r=${rooms.find(r=>r.id===sel)} upd=${upd} del=${del}/>`}${tab==='mod'&&h`<${Modify} log=${log} addLog=${addLog}/>`}${tab==='val'&&h`<${Validate} rooms=${rooms}/>`}${tab==='exp'&&h`<${Export} say=${say}/>`}</aside></div>`
- :view==='gen'||view==='sk'?h`<${Generator} sketch=${view==='sk'} say=${say}/>`:view==='proj'?h`<${Projects} open=${()=>setView('gen')}/>`:view==='hist'?h`<${History} log=${log}/>`
+   : view==='gen'||view==='sk'?h`<${Generator}
+   sketch=${view==='sk'}
+   say=${say}
+   onGenerated=${(floorPlan)=>{
+     const convertedRooms = floorPlan.rooms.map((room,index)=>({
+       id: index + 1,
+       name: room.name,
+       x: room.x,
+       y: room.y,
+       w: room.width,
+       h: room.length,
+       type: room.name.toLowerCase().includes('bathroom')
+         ? 'bathroom'
+         : room.name.toLowerCase().includes('bedroom')
+         ? 'bedroom'
+         : room.name.toLowerCase().includes('kitchen')
+         ? 'kitchen'
+         : 'living'
+     }));
+
+     setRooms(convertedRooms);
+     setSel(null);
+     setSaved(false);
+     setView('dash');
+   }}
+/>`
  :view==='set'?h`<${Info} title="Settings" body="Units, grid size and defaults will live here. Not implemented in this prototype."/>`:h`<${Info} title="Help & Documentation" body="Select a room to edit it, drag the canvas to pan, use undo/redo for room edits. AI generation and exports are not yet connected."/>`}
  ${view!=='dash'&&toast&&h`<div className="toast" style=${{position:'fixed'}}>${toast}</div>`}</div></div>`}
 
